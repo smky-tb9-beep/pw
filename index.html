@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#fbf6ea">
-<link rel="preload" href="logos/paca.png" as="image">
+<link rel="preload" href="logos/paca-hd.png" as="image">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* Welcome standee, same look as the inauguration page. Portrait 1080×1920 first; --u ≈ 1% of the screen width.
@@ -21,6 +21,10 @@
   --ivory: #fbf6ea; --ivory2: #efe3c6; --velvet: #7d1220; --green: #0d6b3c;
   --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
   --sans: "Geist", system-ui, "Segoe UI", sans-serif;
+  --display: "Cinzel", "Trajan Pro", Georgia, serif;          /* classical capitals for the guest's name */
+  --garamond: "Cormorant Garamond", Garamond, Georgia, serif;  /* elegant serif for "Welcome to our" */
+  --mont: "Montserrat", "Geist", system-ui, sans-serif;        /* clean sans for small caps lines */
+  --playfair: "Playfair Display", Georgia, serif;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; overflow: hidden; background: var(--ivory2); cursor: none; }
@@ -62,10 +66,10 @@ body { font-family: var(--sans); color: var(--navy); user-select: none; -webkit-
 .orn b { width: calc(1.8 * var(--u)); height: calc(1.8 * var(--u)); background: var(--gold); transform: rotate(45deg); }
 .orn.small i { width: calc(9 * var(--u)); }
 
-.welcome { font-family: var(--serif); font-size: calc(8 * var(--u)); line-height: 1.05; color: var(--gold-lo); }
-.label { font-size: calc(2.8 * var(--u)); letter-spacing: .38em; text-transform: uppercase; color: var(--velvet); font-weight: 600;
+.welcome { font-family: var(--garamond); font-weight: 600; font-size: calc(9 * var(--u)); line-height: 1.05; color: var(--gold-lo); letter-spacing: .01em; }
+.label { font-family: var(--mont); font-size: calc(2.8 * var(--u)); letter-spacing: .34em; text-transform: uppercase; color: var(--velvet); font-weight: 600;
   margin-top: calc(1.4 * var(--u)) !important; }
-.guest { position: relative; overflow: hidden; font-weight: 700; font-size: calc(15 * var(--u)); line-height: 1.1; letter-spacing: .1em;
+.guest { position: relative; overflow: hidden; font-family: var(--display); font-weight: 700; font-size: calc(16 * var(--u)); line-height: 1.1; letter-spacing: .08em;
   color: var(--navy); padding: 0 calc(2 * var(--u)); margin-top: calc(1 * var(--u)) !important; }
 /* a soft light sweeps across the name every few seconds */
 .guest::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 40%; pointer-events: none;
@@ -74,16 +78,24 @@ body { font-family: var(--sans); color: var(--navy); user-select: none; -webkit-
 @keyframes sweep { 0% { transform: translateX(-120%) skewX(-15deg); } 35%, 100% { transform: translateX(320%) skewX(-15deg); } }
 
 .head, .foot { position: absolute; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; }
-.tagline { font-family: var(--serif); font-style: italic; font-size: calc(3 * var(--u)); color: var(--green); letter-spacing: .02em; }
+.tagline { font-family: var(--garamond); font-style: italic; font-weight: 600; font-size: calc(3.4 * var(--u)); color: var(--green); letter-spacing: .02em; }
 .foot { bottom: calc(1.5 * var(--u)); }
 .head { top: calc(2 * var(--u)); gap: calc(1 * var(--u)); }
-.date { font-size: calc(2.6 * var(--u)); letter-spacing: .12em; color: var(--gold-lo); font-weight: 600; }
+.date { font-family: var(--mont); font-size: calc(2.6 * var(--u)); letter-spacing: .14em; color: var(--gold-lo); font-weight: 600; }
 
 /* each line rises in once on load (delay in --d) */
 .rv { animation: in 1.2s cubic-bezier(.16, 1, .3, 1) var(--d) both; }
 @keyframes in { from { opacity: 0; transform: translateY(calc(3 * var(--u))); } }
 
 #sprinkle { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* small colour dots at the bottom: tap one to change the theme */
+.dots { position: fixed; left: 50%; bottom: calc(1.6 * var(--u)); z-index: 2; display: flex; transform: translateX(-50%); opacity: .55; }
+.dots button { width: calc(5 * var(--u)); height: calc(5 * var(--u)); padding: 0; border: 0; background: none; cursor: pointer;
+  display: grid; place-items: center; -webkit-tap-highlight-color: transparent; }
+.dots button::before { content: ""; width: calc(1.8 * var(--u)); height: calc(1.8 * var(--u)); border-radius: 50%; background: var(--c);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / .9); }
+.dots button[aria-pressed=true]::before { box-shadow: 0 0 0 1px #fff, 0 0 0 calc(.4 * var(--u)) var(--c); }
 
 
 /* ===================== THEMES (classic is the rules above) ===================== */
@@ -100,9 +112,9 @@ body { font-family: var(--sans); color: var(--navy); user-select: none; -webkit-
 [data-theme=emerald] .spot { background: radial-gradient(60% 38% at 50% 30%, rgb(255 244 205 / .75), transparent 70%); }
 [data-theme=emerald] .frame { border: 3px double #0d6b3c; outline-color: rgb(201 150 46 / .6); border-radius: 0; }
 [data-theme=emerald] .corner { border-color: #0d6b3c; border-radius: 0; }
-[data-theme=emerald] .welcome { color: #0b4f2e; }
+[data-theme=emerald] .welcome { font-family: var(--playfair); font-weight: 500; font-size: calc(7.6 * var(--u)); color: #0b4f2e; }
 [data-theme=emerald] .label { color: var(--gold-lo); }
-[data-theme=emerald] .guest { font-family: var(--serif); font-weight: 400; font-size: calc(19 * var(--u)); letter-spacing: .06em; color: #0d6b3c; }
+[data-theme=emerald] .guest { font-family: var(--playfair); font-weight: 800; font-size: calc(17 * var(--u)); letter-spacing: .06em; color: #0d6b3c; }
 [data-theme=emerald] .tagline { color: #0b4f2e; }
 [data-theme=emerald] .date { color: #0d6b3c; }
 
@@ -121,14 +133,14 @@ body { font-family: var(--sans); color: var(--navy); user-select: none; -webkit-
 [data-theme=royal] .logo::before { background: radial-gradient(closest-side, rgb(170 190 230 / .55), rgb(170 190 230 / 0)); }
 [data-theme=royal] .head { top: calc(-7.5 * var(--u)); }
 [data-theme=royal] .date { color: #fff; letter-spacing: .3em; text-transform: uppercase; }
-[data-theme=royal] .foot { bottom: calc(-7.5 * var(--u)); }
+[data-theme=royal] .foot { bottom: calc(-4.2 * var(--u)); } /* leaves room for the theme dots under it */
 [data-theme=royal] .foot .orn { display: none; }
-[data-theme=royal] .tagline { color: #fff; font-family: var(--sans); font-style: normal; font-size: calc(2.3 * var(--u)); letter-spacing: .18em; text-transform: uppercase; white-space: nowrap; }
+[data-theme=royal] .tagline { color: #fff; font-family: var(--mont); font-weight: 500; font-style: normal; font-size: calc(2.3 * var(--u)); letter-spacing: .18em; text-transform: uppercase; white-space: nowrap; }
 [data-theme=royal] .orn i { background: linear-gradient(90deg, transparent, #2c3a6b); }
 [data-theme=royal] .orn b { background: #2c3a6b; }
-[data-theme=royal] .welcome { font-family: var(--sans); font-weight: 300; font-size: calc(6.5 * var(--u)); color: #2c3a6b; letter-spacing: .04em; }
+[data-theme=royal] .welcome { font-family: var(--mont); font-weight: 300; font-size: calc(6.5 * var(--u)); color: #2c3a6b; letter-spacing: .04em; }
 [data-theme=royal] .label { color: var(--gold-lo); }
-[data-theme=royal] .guest { color: #17204a; letter-spacing: .14em; padding-bottom: calc(1.6 * var(--u)); }
+[data-theme=royal] .guest { font-family: var(--mont); font-weight: 800; font-size: calc(15 * var(--u)); color: #17204a; letter-spacing: .12em; padding-bottom: calc(1.6 * var(--u)); }
 [data-theme=royal] .guest::before { content: ""; position: absolute; left: 50%; bottom: 0; width: 40%; height: calc(.7 * var(--u));
   transform: translateX(-50%); background: linear-gradient(90deg, transparent, var(--gold), transparent); }
 
@@ -146,9 +158,9 @@ body { font-family: var(--sans); color: var(--navy); user-select: none; -webkit-
 [data-theme=rose] .logo::before { background: radial-gradient(closest-side, rgb(255 205 195 / .7), rgb(255 205 195 / 0)); }
 [data-theme=rose] .head { top: calc(6 * var(--u)); }
 [data-theme=rose] .date { color: #9c4a57; }
-[data-theme=rose] .welcome { color: #9c4a57; }
-[data-theme=rose] .label { color: #b76e79; }
-[data-theme=rose] .guest { font-family: var(--serif); font-weight: 400; font-size: calc(19 * var(--u)); letter-spacing: .05em; color: var(--velvet); }
+[data-theme=rose] .welcome { font-weight: 500; color: #9c4a57; }
+[data-theme=rose] .label { font-weight: 500; color: #b76e79; }
+[data-theme=rose] .guest { font-family: var(--garamond); font-weight: 700; font-size: calc(20 * var(--u)); letter-spacing: .04em; color: var(--velvet); }
 [data-theme=rose] .tagline { color: var(--velvet); }
 
 @media (prefers-reduced-motion: reduce) { .spot, .logo::before, .guest::after, .corner { animation: none; } }
@@ -163,7 +175,7 @@ body { font-family: var(--sans); color: var(--navy); user-select: none; -webkit-
     <div class="head">
       <p class="date rv" style="--d:.4s">11 December 2026</p>
     </div>
-    <div class="logo"><img src="logos/paca.png" alt="Pakistan Anti-Corruption Academy"></div>
+    <div class="logo"><img src="logos/paca-hd.png" alt="Pakistan Anti-Corruption Academy"></div>
     <div class="orn rv" style="--d:.5s" aria-hidden="true"><i></i><b></b><i></i></div>
     <p class="welcome rv" style="--d:.7s">Welcome to our</p>
     <p class="label rv" style="--d:.9s">Honorable Chief Guest</p>
@@ -175,13 +187,24 @@ body { font-family: var(--sans); color: var(--navy); user-select: none; -webkit-
   </div>
 </main>
 <canvas id="sprinkle" aria-hidden="true"></canvas>
+<nav class="dots" aria-label="Theme">
+  <button style="--c:#c9962e" data-t="classic" aria-label="Classic theme"></button>
+  <button style="--c:#0d6b3c" data-t="emerald" aria-label="Emerald theme"></button>
+  <button style="--c:#1f2a52" data-t="royal" aria-label="Royal theme"></button>
+  <button style="--c:#b76e79" data-t="rose" aria-label="Rose theme"></button>
+</nav>
 <script>
 // theme: ?theme=name in the link wins over data-theme above; T cycles through them (for previewing)
 const THEMES = ['classic', 'emerald', 'royal', 'rose'], root = document.documentElement;
-const qTheme = new URLSearchParams(location.search).get('theme');
-if (THEMES.includes(qTheme)) root.dataset.theme = qTheme;
-addEventListener('keydown', e => { if (e.key === 't' || e.key === 'T') {
-  root.dataset.theme = THEMES[(THEMES.indexOf(root.dataset.theme) + 1) % THEMES.length]; dispatchEvent(new Event('themechange')); } });
+const pick = [new URLSearchParams(location.search).get('theme'), localStorage.getItem('theme')].find(t => THEMES.includes(t));
+if (pick) root.dataset.theme = pick;
+function setTheme(t, save = true) { // save: remember a tapped choice on this device
+  root.dataset.theme = t; if (save) localStorage.setItem('theme', t); dispatchEvent(new Event('themechange'));
+  document.querySelectorAll('.dots button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t));
+}
+document.querySelectorAll('.dots button').forEach(b => b.addEventListener('click', () => setTheme(b.dataset.t)));
+setTheme(root.dataset.theme, false);
+addEventListener('keydown', e => { if (e.key === 't' || e.key === 'T') setTheme(THEMES[(THEMES.indexOf(root.dataset.theme) + 1) % THEMES.length]); });
 addEventListener('click', () => document.documentElement.requestFullscreen?.().catch(() => {}));
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {}); // needed for Chrome's Install option
 // Endless, gentle sprinkle: gold confetti drifting down with twinkling gold sparkles.
