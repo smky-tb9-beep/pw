@@ -1,5 +1,7 @@
 <!doctype html>
-<html lang="en">
+<!-- THEME: change the word in data-theme to switch the look: classic, emerald, royal or rose.
+     To preview without editing: add ?theme=royal to the link, or press T on a keyboard to cycle through them. -->
+<html lang="en" data-theme="classic">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
@@ -83,6 +85,72 @@ body { font-family: var(--sans); color: var(--navy); user-select: none; -webkit-
 
 #sprinkle { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
+
+/* ===================== THEMES (classic is the rules above) ===================== */
+/* sprinkle colours and shape, read by the script: --sp (confetti), --sp-star (sparkles), --sp-shape (bit or petal) */
+:root { --sp: #c9962e, #e0b24f, #f3d27a, #8a6418, #7d1220, #1f2a52; --sp-star: #d9a93c; --sp-shape: bit; }
+
+/* ---- EMERALD: Pakistan green and gold, art-deco lattice, serif name ---- */
+[data-theme=emerald] { --sp: #0d6b3c, #12804a, #c9962e, #e0b24f, #f3d27a; --sp-star: #c9962e; }
+[data-theme=emerald] body { background: #dcefe3; }
+[data-theme=emerald] .stage { background:
+  repeating-linear-gradient(45deg, rgb(13 107 60 / .045) 0 1px, transparent 1px calc(6 * var(--u))),
+  repeating-linear-gradient(-45deg, rgb(13 107 60 / .045) 0 1px, transparent 1px calc(6 * var(--u))),
+  radial-gradient(120% 70% at 50% 28%, #ffffff 0%, #f2faf5 45%, #d8ede0 100%); }
+[data-theme=emerald] .spot { background: radial-gradient(60% 38% at 50% 30%, rgb(255 244 205 / .75), transparent 70%); }
+[data-theme=emerald] .frame { border: 3px double #0d6b3c; outline-color: rgb(201 150 46 / .6); border-radius: 0; }
+[data-theme=emerald] .corner { border-color: #0d6b3c; border-radius: 0; }
+[data-theme=emerald] .welcome { color: #0b4f2e; }
+[data-theme=emerald] .label { color: var(--gold-lo); }
+[data-theme=emerald] .guest { font-family: var(--serif); font-weight: 400; font-size: calc(19 * var(--u)); letter-spacing: .06em; color: #0d6b3c; }
+[data-theme=emerald] .tagline { color: #0b4f2e; }
+[data-theme=emerald] .date { color: #0d6b3c; }
+
+/* ---- ROYAL: white and navy, navy bands top and bottom, silver and gold, modern ---- */
+[data-theme=royal] { --sp: #1f2a52, #2c3a6b, #9aa6bf, #c9d1e0, #c9962e; --sp-star: #b9c3d8; }
+[data-theme=royal] body { background: #e9eef7; }
+[data-theme=royal] .stage { background: radial-gradient(120% 70% at 50% 32%, #ffffff 0%, #f6f8fc 50%, #e3e9f4 100%); }
+[data-theme=royal] .stage::before, [data-theme=royal] .stage::after { content: ""; position: absolute; left: 0; right: 0; height: calc(11 * var(--u));
+  background: linear-gradient(90deg, #17204a, #2c3a6b 50%, #17204a); }
+[data-theme=royal] .stage::before { top: 0; border-bottom: calc(.5 * var(--u)) solid var(--gold); }
+[data-theme=royal] .stage::after { bottom: 0; border-top: calc(.5 * var(--u)) solid var(--gold); }
+[data-theme=royal] .spot { background: radial-gradient(55% 32% at 50% 33%, rgb(190 205 235 / .55), transparent 70%); }
+[data-theme=royal] .frame { inset: calc(15 * var(--u)) calc(7 * var(--u)); border: 1px solid #b9c3d8; outline: 0; border-radius: 0; }
+[data-theme=royal] .corner { display: none; }
+[data-theme=royal] .content { z-index: 1; } /* keep the date and tagline above the navy bands */
+[data-theme=royal] .logo::before { background: radial-gradient(closest-side, rgb(170 190 230 / .55), rgb(170 190 230 / 0)); }
+[data-theme=royal] .head { top: calc(-7.5 * var(--u)); }
+[data-theme=royal] .date { color: #fff; letter-spacing: .3em; text-transform: uppercase; }
+[data-theme=royal] .foot { bottom: calc(-7.5 * var(--u)); }
+[data-theme=royal] .foot .orn { display: none; }
+[data-theme=royal] .tagline { color: #fff; font-family: var(--sans); font-style: normal; font-size: calc(2.3 * var(--u)); letter-spacing: .18em; text-transform: uppercase; white-space: nowrap; }
+[data-theme=royal] .orn i { background: linear-gradient(90deg, transparent, #2c3a6b); }
+[data-theme=royal] .orn b { background: #2c3a6b; }
+[data-theme=royal] .welcome { font-family: var(--sans); font-weight: 300; font-size: calc(6.5 * var(--u)); color: #2c3a6b; letter-spacing: .04em; }
+[data-theme=royal] .label { color: var(--gold-lo); }
+[data-theme=royal] .guest { color: #17204a; letter-spacing: .14em; padding-bottom: calc(1.6 * var(--u)); }
+[data-theme=royal] .guest::before { content: ""; position: absolute; left: 50%; bottom: 0; width: 40%; height: calc(.7 * var(--u));
+  transform: translateX(-50%); background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+
+/* ---- ROSE: blush and maroon, rose gold, arched frame, falling petals ---- */
+[data-theme=rose] { --sp: #b76e79, #d48c95, #e8b4b8, #7d1220, #c9962e; --sp-star: #c98a6b; --sp-shape: petal; }
+[data-theme=rose] body { background: #f3dcd3; }
+[data-theme=rose] .stage { background: radial-gradient(120% 70% at 50% 30%, #fffaf7 0%, #fbeee8 45%, #f1d8cf 100%); }
+[data-theme=rose] .spot { background: radial-gradient(60% 38% at 50% 32%, rgb(255 220 210 / .7), transparent 70%); }
+[data-theme=rose] .frame { border: 1.5px solid #b76e79; outline-color: rgb(183 110 121 / .4);
+  border-radius: 50% 50% calc(2 * var(--u)) calc(2 * var(--u)) / 22% 22% calc(2 * var(--u)) calc(2 * var(--u)); }
+[data-theme=rose] .corner.tl, [data-theme=rose] .corner.tr { display: none; }
+[data-theme=rose] .corner { border-color: #b76e79; }
+[data-theme=rose] .corner::after, [data-theme=rose] .orn b { background: #b76e79; }
+[data-theme=rose] .orn i { background: linear-gradient(90deg, transparent, #b76e79); }
+[data-theme=rose] .logo::before { background: radial-gradient(closest-side, rgb(255 205 195 / .7), rgb(255 205 195 / 0)); }
+[data-theme=rose] .head { top: calc(6 * var(--u)); }
+[data-theme=rose] .date { color: #9c4a57; }
+[data-theme=rose] .welcome { color: #9c4a57; }
+[data-theme=rose] .label { color: #b76e79; }
+[data-theme=rose] .guest { font-family: var(--serif); font-weight: 400; font-size: calc(19 * var(--u)); letter-spacing: .05em; color: var(--velvet); }
+[data-theme=rose] .tagline { color: var(--velvet); }
+
 @media (prefers-reduced-motion: reduce) { .spot, .logo::before, .guest::after, .corner { animation: none; } }
 </style>
 </head>
@@ -108,6 +176,12 @@ body { font-family: var(--sans); color: var(--navy); user-select: none; -webkit-
 </main>
 <canvas id="sprinkle" aria-hidden="true"></canvas>
 <script>
+// theme: ?theme=name in the link wins over data-theme above; T cycles through them (for previewing)
+const THEMES = ['classic', 'emerald', 'royal', 'rose'], root = document.documentElement;
+const qTheme = new URLSearchParams(location.search).get('theme');
+if (THEMES.includes(qTheme)) root.dataset.theme = qTheme;
+addEventListener('keydown', e => { if (e.key === 't' || e.key === 'T') {
+  root.dataset.theme = THEMES[(THEMES.indexOf(root.dataset.theme) + 1) % THEMES.length]; dispatchEvent(new Event('themechange')); } });
 addEventListener('click', () => document.documentElement.requestFullscreen?.().catch(() => {}));
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {}); // needed for Chrome's Install option
 // Endless, gentle sprinkle: gold confetti drifting down with twinkling gold sparkles.
@@ -115,14 +189,18 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.se
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const cv = document.getElementById('sprinkle'), cx = cv.getContext('2d');
-  const BITS = ['#c9962e', '#e0b24f', '#f3d27a', '#8a6418', '#7d1220', '#1f2a52']; // mostly gold, a touch of maroon and navy
-  let W, H, dpr, parts = [];
+  let W, H, dpr, parts = [], BITS, STAR, PETAL;
+  function readTheme() { // colours and shape come from the theme's CSS (--sp, --sp-star, --sp-shape)
+    const cs = getComputedStyle(root);
+    BITS = cs.getPropertyValue('--sp').split(',').map(c => c.trim()); STAR = cs.getPropertyValue('--sp-star').trim();
+    PETAL = cs.getPropertyValue('--sp-shape').trim() === 'petal';
+  }
   const rnd = (a, b) => a + Math.random() * (b - a);
   const make = (top) => {
     const star = Math.random() < .35;
     return { star, x: rnd(0, W), y: top ? rnd(-H * .2, -10) : rnd(0, H), s: (star ? rnd(4, 9) : rnd(4, 8)) * dpr,
       vy: rnd(.35, 1) * dpr, sw: rnd(.4, 1.2), amp: rnd(8, 22) * dpr, ph: rnd(0, 6.3), r: rnd(0, 6.3), vr: rnd(-.03, .03),
-      c: star ? '#d9a93c' : BITS[(Math.random() * BITS.length) | 0] };
+      c: star ? STAR : BITS[(Math.random() * BITS.length) | 0] };
   };
   function size() {
     dpr = Math.min(devicePixelRatio || 1, 2); W = cv.width = innerWidth * dpr; H = cv.height = innerHeight * dpr;
@@ -144,12 +222,15 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.se
       if (p.star) { cx.globalAlpha = fade * (.25 + .75 * Math.abs(Math.sin(t / 700 + p.ph))); sparkle(x, p.y, p.s); }
       else { cx.globalAlpha = fade * .85; cx.save(); cx.translate(x, p.y); cx.rotate(p.r);
         cx.scale(1, Math.cos(t / 400 + p.ph)); // flip like paper
-        cx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); cx.restore(); }
+        if (PETAL) { cx.beginPath(); cx.ellipse(0, 0, p.s * .9, p.s * .45, 0, 0, 6.29); cx.fill(); }
+        else cx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2);
+        cx.restore(); }
     }
     cx.globalAlpha = 1;
     requestAnimationFrame(frame);
   }
-  addEventListener('resize', size); size(); requestAnimationFrame(frame);
+  addEventListener('resize', size); addEventListener('themechange', () => { readTheme(); size(); });
+  readTheme(); size(); requestAnimationFrame(frame);
 })();
 </script>
 </body>
