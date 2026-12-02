@@ -30,18 +30,11 @@ body { font-family: var(--sans); color: var(--navy); user-select: none; -webkit-
 @keyframes breathe { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
 .frame { position: absolute; inset: calc(9 * var(--u)); pointer-events: none; border: 1px solid rgb(201 150 46 / .55);
   outline: 1px solid rgb(201 150 46 / .3); outline-offset: calc(1.2 * var(--u)); border-radius: calc(2 * var(--u)); }
-/* two golden lights run around the frame, endlessly */
-@property --a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
-.frame::before { content: ""; position: absolute; inset: -2px; border-radius: inherit; padding: 3px;
-  background: conic-gradient(from var(--a), transparent 0 36%, rgb(243 210 122 / .9) 44%, #fff6d6 47%, var(--gold) 50%, transparent 50% 86%, rgb(243 210 122 / .9) 94%, #fff6d6 97%, var(--gold) 100%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
-  filter: drop-shadow(0 0 4px rgb(243 210 122 / .9)); animation: run 9s linear infinite; }
-@keyframes run { to { --a: 360deg; } }
 /* gold corner brackets with a diamond, glowing softly */
 .corner { position: absolute; width: calc(10 * var(--u)); height: calc(10 * var(--u)); pointer-events: none;
   border: 3px solid var(--gold); border-right: 0; border-bottom: 0; border-radius: calc(2 * var(--u)) 0 0 0;
   animation: cglow 4s ease-in-out infinite; }
-.corner::after { content: ""; position: absolute; left: calc(1.4 * var(--u)); top: calc(1.4 * var(--u)); width: calc(1.6 * var(--u)); height: calc(1.6 * var(--u));
+.corner::after { content: ""; position: absolute; left: calc(5.2 * var(--u)); top: calc(5.2 * var(--u)); width: calc(1.6 * var(--u)); height: calc(1.6 * var(--u));
   background: var(--gold); transform: rotate(45deg); }
 .corner.tl { left: calc(5.6 * var(--u)); top: calc(5.6 * var(--u)); }
 .corner.tr { right: calc(5.6 * var(--u)); top: calc(5.6 * var(--u)); transform: scaleX(-1); }
@@ -49,7 +42,8 @@ body { font-family: var(--sans); color: var(--navy); user-select: none; -webkit-
 .corner.br { right: calc(5.6 * var(--u)); bottom: calc(5.6 * var(--u)); transform: scale(-1); }
 @keyframes cglow { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
 .content { position: absolute; inset: calc(10 * var(--u)); display: flex; flex-direction: column; align-items: center; justify-content: center;
-  text-align: center; gap: calc(1.8 * var(--u)); padding-bottom: calc(14 * var(--u)); }
+  text-align: center; gap: calc(1.8 * var(--u)); padding-bottom: calc(22 * var(--u)); }
+.content .logo { margin-top: calc(-8 * var(--u)); }
 .content p, .content h1 { margin: 0; }
 
 .logo { position: relative; top: calc(-2 * var(--u)); margin-bottom: calc(3 * var(--u)); }
@@ -87,7 +81,7 @@ body { font-family: var(--sans); color: var(--navy); user-select: none; -webkit-
 
 #sprinkle { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
-@media (prefers-reduced-motion: reduce) { .spot, .logo::before, .guest::after, .frame::before, .corner { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .spot, .logo::before, .guest::after, .corner { animation: none; } }
 </style>
 </head>
 <body>
