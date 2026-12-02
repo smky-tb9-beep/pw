@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
 <title>Welcome — Chief Guest</title>
 <link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#fbf6ea">
 <link rel="preload" href="logos/paca.png" as="image">
 <link rel="stylesheet" href="fonts/fonts.css">
@@ -107,6 +109,7 @@ body { font-family: var(--sans); color: var(--navy); user-select: none; -webkit-
 <canvas id="sprinkle" aria-hidden="true"></canvas>
 <script>
 addEventListener('click', () => document.documentElement.requestFullscreen?.().catch(() => {}));
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {}); // needed for Chrome's Install option
 // Endless, gentle sprinkle: gold confetti drifting down with twinkling gold sparkles.
 // Fixed particle count, so it can run all day on a low-power standee.
 (() => {
