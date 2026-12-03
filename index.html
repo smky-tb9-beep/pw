@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- THEME: change the word in data-theme to switch the look: classic, emerald, royal or rose.
+<!-- THEME: change the word in data-theme to switch the look: classic, emerald, royal, rose or rose-ribbon.
      To preview without editing: add ?theme=royal to the link, or press T on a keyboard to cycle through them. -->
 <html lang="en" data-theme="classic">
 <head>
@@ -69,7 +69,7 @@ body { font-family: var(--sans); color: var(--navy); user-select: none; -webkit-
 .welcome { font-family: var(--garamond); font-weight: 600; font-size: calc(7.2 * var(--u)); line-height: 1.05; color: var(--gold-lo); letter-spacing: .01em; }
 /* full name under the short name */
 .org { font-family: var(--mont); font-weight: 500; font-size: calc(2.7 * var(--u)); letter-spacing: .12em; color: #55607e; margin-top: calc(.4 * var(--u)) !important; }
-[data-theme=emerald] .org { color: #0b4f2e; } [data-theme=royal] .org { color: #2c3a6b; } [data-theme=rose] .org { color: #9c4a57; }
+[data-theme=emerald] .org { color: #0b4f2e; } [data-theme=royal] .org { color: #2c3a6b; } [data-theme^=rose] .org { color: #9c4a57; }
 .label { font-family: var(--mont); font-size: calc(2.8 * var(--u)); letter-spacing: .34em; text-transform: uppercase; color: var(--velvet); font-weight: 600;
   margin-top: calc(1.4 * var(--u)) !important; }
 .guest { position: relative; overflow: hidden; font-family: var(--display); font-weight: 700; font-size: calc(16 * var(--u)); line-height: 1.1; letter-spacing: .08em;
@@ -148,23 +148,39 @@ body { font-family: var(--sans); color: var(--navy); user-select: none; -webkit-
   transform: translateX(-50%); background: linear-gradient(90deg, transparent, var(--gold), transparent); }
 
 /* ---- ROSE: blush and maroon, rose gold, arched frame, falling petals ---- */
-[data-theme=rose] { --sp: #b76e79, #d48c95, #e8b4b8, #7d1220, #c9962e; --sp-star: #c98a6b; --sp-shape: petal; }
-[data-theme=rose] body { background: #f3dcd3; }
-[data-theme=rose] .stage { background: radial-gradient(120% 70% at 50% 30%, #fffaf7 0%, #fbeee8 45%, #f1d8cf 100%); }
-[data-theme=rose] .spot { background: radial-gradient(60% 38% at 50% 32%, rgb(255 220 210 / .7), transparent 70%); }
-[data-theme=rose] .frame { border: 1.5px solid #b76e79; outline-color: rgb(183 110 121 / .4);
+[data-theme^=rose] { --sp: #b76e79, #d48c95, #e8b4b8, #7d1220, #c9962e; --sp-star: #c98a6b; --sp-shape: petal; }
+[data-theme^=rose] body { background: #f3dcd3; }
+[data-theme^=rose] .stage { background: radial-gradient(120% 70% at 50% 30%, #fffaf7 0%, #fbeee8 45%, #f1d8cf 100%); }
+[data-theme^=rose] .spot { background: radial-gradient(60% 38% at 50% 32%, rgb(255 220 210 / .7), transparent 70%); }
+[data-theme^=rose] .frame { border: 1.5px solid #b76e79; outline-color: rgb(183 110 121 / .4);
   border-radius: 50% 50% calc(2 * var(--u)) calc(2 * var(--u)) / 22% 22% calc(2 * var(--u)) calc(2 * var(--u)); }
-[data-theme=rose] .corner.tl, [data-theme=rose] .corner.tr { display: none; }
-[data-theme=rose] .corner { border-color: #b76e79; }
-[data-theme=rose] .corner::after, [data-theme=rose] .orn b { background: #b76e79; }
-[data-theme=rose] .orn i { background: linear-gradient(90deg, transparent, #b76e79); }
-[data-theme=rose] .logo::before { background: radial-gradient(closest-side, rgb(255 205 195 / .7), rgb(255 205 195 / 0)); }
-[data-theme=rose] .head { top: calc(6 * var(--u)); }
-[data-theme=rose] .date { color: #9c4a57; }
-[data-theme=rose] .welcome { font-weight: 500; color: #9c4a57; }
-[data-theme=rose] .label { font-weight: 500; color: #b76e79; }
-[data-theme=rose] .guest { font-family: var(--garamond); font-weight: 700; font-size: calc(20 * var(--u)); letter-spacing: .04em; color: var(--velvet); }
-[data-theme=rose] .tagline { color: var(--velvet); }
+[data-theme^=rose] .corner.tl, [data-theme^=rose] .corner.tr { display: none; }
+[data-theme^=rose] .corner { border-color: #b76e79; }
+[data-theme^=rose] .corner::after, [data-theme^=rose] .orn b { background: #b76e79; }
+[data-theme^=rose] .orn i { background: linear-gradient(90deg, transparent, #b76e79); }
+[data-theme^=rose] .logo::before { background: radial-gradient(closest-side, rgb(255 205 195 / .7), rgb(255 205 195 / 0)); }
+[data-theme^=rose] .head { top: calc(6 * var(--u)); }
+[data-theme^=rose] .date { color: #9c4a57; }
+[data-theme^=rose] .welcome { font-weight: 500; color: #9c4a57; }
+[data-theme^=rose] .label { font-weight: 500; color: #b76e79; }
+[data-theme^=rose] .guest { font-family: var(--garamond); font-weight: 700; font-size: calc(20 * var(--u)); letter-spacing: .04em; color: var(--velvet); }
+[data-theme^=rose] .tagline { color: var(--velvet); }
+
+/* ---- ROSE RIBBON: rose (all rules above match via ^=rose) plus diagonal burgundy and gold ribbons, top-left and bottom-right ---- */
+[data-theme=rose-ribbon] .stage::before, [data-theme=rose-ribbon] .stage::after { content: ""; position: absolute; width: calc(75 * var(--u)); height: calc(11.2 * var(--u));
+  /* satin: each band shaded across its width (light catching the top, dark underside), gold stitching on the burgundy */
+  background:
+    repeating-linear-gradient(90deg, rgb(243 210 122 / .75) 0 calc(1.2 * var(--u)), transparent 0 calc(2 * var(--u))) 0 calc(2.9 * var(--u)) / 100% calc(.25 * var(--u)),
+    repeating-linear-gradient(90deg, rgb(243 210 122 / .75) 0 calc(1.2 * var(--u)), transparent 0 calc(2 * var(--u))) 0 calc(8.05 * var(--u)) / 100% calc(.25 * var(--u)),
+    linear-gradient(#4a0a14, #9e2236 20%, #d0485e 30%, #a32539 38%, #7d1220 60%, #5c0d18 85%, #3a0710) 0 calc(2.2 * var(--u)) / 100% calc(6.8 * var(--u)),
+    linear-gradient(#fff1c4, #e8bd5a 35%, #b5852a 70%, #6e4f12) 0 0 / 100% calc(1.2 * var(--u)),
+    linear-gradient(#fff1c4, #e8bd5a 35%, #b5852a 70%, #6e4f12) 0 calc(10 * var(--u)) / 100% calc(1.2 * var(--u));
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 calc(.3 * var(--u)) calc(.3 * var(--u)) rgb(60 5 15 / .45)) drop-shadow(0 calc(1.4 * var(--u)) calc(1.6 * var(--u)) rgb(125 18 32 / .3)); }
+[data-theme=rose-ribbon] .stage::before { left: calc(7 * var(--u)); top: calc(7 * var(--u)); transform: translate(-50%, -50%) rotate(-45deg); }
+[data-theme=rose-ribbon] .stage::after { right: calc(7 * var(--u)); bottom: calc(7 * var(--u)); transform: translate(50%, 50%) rotate(-45deg); }
+[data-theme=rose-ribbon] .corner.br { display: none; } /* the ribbon takes that corner */
+[data-theme=rose-ribbon] .content { z-index: 1; }
 
 @media (prefers-reduced-motion: reduce) { .spot, .logo::before, .guest::after, .corner { animation: none; } }
 </style>
@@ -196,10 +212,11 @@ body { font-family: var(--sans); color: var(--navy); user-select: none; -webkit-
   <button style="--c:#0d6b3c" data-t="emerald" aria-label="Emerald theme"></button>
   <button style="--c:#1f2a52" data-t="royal" aria-label="Royal theme"></button>
   <button style="--c:#b76e79" data-t="rose" aria-label="Rose theme"></button>
+  <button style="--c:#b76e79" data-t="rose-ribbon" aria-label="Rose theme with ribbons"></button>
 </nav>
 <script>
 // theme: ?theme=name in the link wins over data-theme above; T cycles through them (for previewing)
-const THEMES = ['classic', 'emerald', 'royal', 'rose'], root = document.documentElement;
+const THEMES = ['classic', 'emerald', 'royal', 'rose', 'rose-ribbon'], root = document.documentElement;
 const pick = [new URLSearchParams(location.search).get('theme'), localStorage.getItem('theme')].find(t => THEMES.includes(t));
 if (pick) root.dataset.theme = pick;
 function setTheme(t, save = true) { // save: remember a tapped choice on this device
