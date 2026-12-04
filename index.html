@@ -73,7 +73,7 @@ body { font-family: var(--sans); color: var(--navy); user-select: none; -webkit-
 .label { font-family: var(--mont); font-size: calc(2.8 * var(--u)); letter-spacing: .34em; text-transform: uppercase; color: var(--velvet); font-weight: 600;
   margin-top: calc(1.4 * var(--u)) !important; }
 .guest { position: relative; overflow: hidden; font-family: var(--display); font-weight: 700; font-size: calc(16 * var(--u)); line-height: 1.1; letter-spacing: .08em;
-  color: var(--navy); padding: 0 calc(2 * var(--u)); margin-top: calc(1 * var(--u)) !important; }
+  color: var(--navy); padding: 0 calc(2 * var(--u)) .18em; margin-bottom: -.18em !important; margin-top: calc(1 * var(--u)) !important; } /* bottom room: the box clips, and the g of Drago dips below the line */
 /* a soft light sweeps across the name every few seconds */
 .guest::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 40%; pointer-events: none;
   background: linear-gradient(100deg, transparent, rgb(255 248 225 / .75), transparent); transform: translateX(-120%) skewX(-15deg);
@@ -172,27 +172,9 @@ body { font-family: var(--sans); color: var(--navy); user-select: none; -webkit-
 .name .mr { font-size: .55em; letter-spacing: .04em; vertical-align: .32em; opacity: .85; }
 .org { font-size: calc(3.6 * var(--u)); font-weight: 600; letter-spacing: .2em; text-transform: uppercase; margin-top: calc(1.6 * var(--u)) !important; }
 
-/* ---- ROSE RIBBON: rose (all rules above match via ^=rose) plus burgundy and gold ribbons wrapped round the card's top-left and bottom-right ---- */
-/* the frame becomes a card; the ribbons live inside it and are cut at its edge, so they look tucked round to the back */
-[data-theme=rose-ribbon] .frame { overflow: hidden; background: rgb(255 252 249 / .55);
+/* ---- ROSE RIBBON: rose (all rules above match via ^=rose) as a raised card, with its own swirl-corner frame ---- */
+[data-theme=rose-ribbon] .frame { background: rgb(255 252 249 / .55);
   box-shadow: 0 calc(1.5 * var(--u)) calc(4 * var(--u)) rgb(125 18 32 / .14), 0 calc(.3 * var(--u)) calc(.6 * var(--u)) rgb(125 18 32 / .1); }
-[data-theme=rose-ribbon] .frame::before, [data-theme=rose-ribbon] .frame::after { content: ""; position: absolute; width: calc(75 * var(--u)); height: calc(11.2 * var(--u));
-  /* satin: each band shaded across its width (light catching the top, dark underside), gold stitching on the burgundy */
-  background:
-    repeating-linear-gradient(90deg, rgb(243 210 122 / .75) 0 calc(1.2 * var(--u)), transparent 0 calc(2 * var(--u))) 0 calc(2.9 * var(--u)) / 100% calc(.25 * var(--u)),
-    repeating-linear-gradient(90deg, rgb(243 210 122 / .75) 0 calc(1.2 * var(--u)), transparent 0 calc(2 * var(--u))) 0 calc(8.05 * var(--u)) / 100% calc(.25 * var(--u)),
-    linear-gradient(#4a0a14, #9e2236 calc(var(--sheen) - 10%), #d0485e var(--sheen), #a32539 calc(var(--sheen) + 8%), #7d1220 60%, #5c0d18 85%, #3a0710) 0 calc(2.2 * var(--u)) / 100% calc(6.8 * var(--u)),
-    linear-gradient(#fff1c4, #e8bd5a 35%, #b5852a 70%, #6e4f12) 0 0 / 100% calc(1.2 * var(--u)),
-    linear-gradient(#fff1c4, #e8bd5a 35%, #b5852a 70%, #6e4f12) 0 calc(10 * var(--u)) / 100% calc(1.2 * var(--u));
-  background-repeat: no-repeat;
-  filter: drop-shadow(0 calc(.3 * var(--u)) calc(.3 * var(--u)) rgb(60 5 15 / .45)) drop-shadow(0 calc(1.4 * var(--u)) calc(1.6 * var(--u)) rgb(125 18 32 / .3));
-  animation: sheen 5s ease-in-out infinite alternate; }
-/* the satin's highlight drifts slowly across the ribbon, as if it moves in the light */
-@property --sheen { syntax: "<percentage>"; inherits: false; initial-value: 30%; }
-@keyframes sheen { from { --sheen: 18%; } to { --sheen: 46%; } }
-[data-theme=rose-ribbon] .frame::before { left: calc(15.5 * var(--u)); top: calc(15.5 * var(--u)); transform: translate(-50%, -50%) rotate(-45deg); }
-[data-theme=rose-ribbon] .frame::after { right: calc(10 * var(--u)); bottom: calc(10 * var(--u)); transform: translate(50%, 50%) rotate(-45deg); animation-delay: -2.5s; }
-[data-theme=rose-ribbon] .corner.br { display: none; } /* the ribbon takes that corner */
 
 /* ===================== ORNATE FRAME in the margin round the card, a different one per theme =====================
    All artwork is public domain (CC0 1.0) from freesvg.org; dark lines became a mask, and the theme's colour shows through it.
@@ -226,7 +208,7 @@ body { font-family: var(--sans); color: var(--navy); user-select: none; -webkit-
 .oc.tl { left: 0; top: 0; } .oc.tr { right: 0; top: 0; transform: scaleX(-1); }
 .oc.bl { left: 0; bottom: 0; transform: scaleY(-1); } .oc.br { right: 0; bottom: 0; transform: scale(-1); }
 
-@media (prefers-reduced-motion: reduce) { .spot, .logo::before, .guest::after, .corner, .frame::before, .frame::after { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .spot, .logo::before, .guest::after, .corner { animation: none; } }
 </style>
 </head>
 <body>
@@ -257,7 +239,7 @@ body { font-family: var(--sans); color: var(--navy); user-select: none; -webkit-
   <button style="--c:#0d6b3c" data-t="emerald" aria-label="Emerald theme"></button>
   <button style="--c:#1f2a52" data-t="royal" aria-label="Royal theme"></button>
   <button style="--c:#b76e79" data-t="rose" aria-label="Rose theme"></button>
-  <button style="--c:#b76e79" data-t="rose-ribbon" aria-label="Rose theme with ribbons"></button>
+  <button style="--c:#b76e79" data-t="rose-ribbon" aria-label="Rose card theme"></button>
 </nav>
 <script>
 // theme: ?theme=name in the link wins over data-theme above; T cycles through them (for previewing)
