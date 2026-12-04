@@ -149,6 +149,8 @@ body { font-family: var(--sans); color: var(--navy); user-select: none; -webkit-
 
 /* ---- ROSE: blush and maroon, rose gold, arched frame, falling petals ---- */
 [data-theme^=rose] { --sp: #b76e79, #d48c95, #e8b4b8, #7d1220, #c9962e; --sp-star: #c98a6b; --sp-shape: petal; }
+/* plain rose (not rose-ribbon): petals and sparkles in blue tones, from deep navy-blue to pale sky */
+[data-theme=rose] { --sp: #1f3a8a, #2f5bd3, #4a7fe0, #7fa8f0, #a9c8ff, #cfe0ff; --sp-star: #2f5bd3, #6f9cf0, #a9c8ff; }
 [data-theme^=rose] body { background: #f3dcd3; }
 [data-theme^=rose] .stage { background: radial-gradient(120% 70% at 50% 30%, #fffaf7 0%, #fbeee8 45%, #f1d8cf 100%); }
 [data-theme^=rose] .spot { background: radial-gradient(60% 38% at 50% 32%, rgb(255 220 210 / .7), transparent 70%); }
@@ -249,7 +251,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.se
   let W, H, dpr, parts = [], BITS, STAR, PETAL;
   function readTheme() { // colours and shape come from the theme's CSS (--sp, --sp-star, --sp-shape)
     const cs = getComputedStyle(root);
-    BITS = cs.getPropertyValue('--sp').split(',').map(c => c.trim()); STAR = cs.getPropertyValue('--sp-star').trim();
+    BITS = cs.getPropertyValue('--sp').split(',').map(c => c.trim()); STAR = cs.getPropertyValue('--sp-star').split(',').map(c => c.trim());
     PETAL = cs.getPropertyValue('--sp-shape').trim() === 'petal';
   }
   const rnd = (a, b) => a + Math.random() * (b - a);
@@ -257,7 +259,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.se
     const star = Math.random() < .35;
     return { star, x: rnd(0, W), y: top ? rnd(-H * .2, -10) : rnd(0, H), s: (star ? rnd(4, 9) : rnd(4, 8)) * dpr,
       vy: rnd(.35, 1) * dpr, sw: rnd(.4, 1.2), amp: rnd(8, 22) * dpr, ph: rnd(0, 6.3), r: rnd(0, 6.3), vr: rnd(-.03, .03),
-      c: star ? STAR : BITS[(Math.random() * BITS.length) | 0] };
+      c: (star ? STAR : BITS)[(Math.random() * (star ? STAR : BITS).length) | 0] };
   };
   function size() {
     dpr = Math.min(devicePixelRatio || 1, 2); W = cv.width = innerWidth * dpr; H = cv.height = innerHeight * dpr;
