@@ -194,18 +194,37 @@ body { font-family: var(--sans); color: var(--navy); user-select: none; -webkit-
 [data-theme=rose-ribbon] .frame::after { right: calc(10 * var(--u)); bottom: calc(10 * var(--u)); transform: translate(50%, 50%) rotate(-45deg); animation-delay: -2.5s; }
 [data-theme=rose-ribbon] .corner.br { display: none; } /* the ribbon takes that corner */
 
-/* ===================== ORNATE FRAME in the margin round the card =====================
-   Artwork: "Vintage fancy twigs frame II", public domain (CC0 1.0), freesvg.org (logos/frame-vintage.svg).
-   Used as a 9-slice mask: the four flourish corners keep their shape, the plain edges stretch to any screen.
-   The theme's colour (a gradient) shows through the mask. It replaces the small corner brackets. */
+/* ===================== ORNATE FRAME in the margin round the card, a different one per theme =====================
+   All artwork is public domain (CC0 1.0) from freesvg.org; dark lines became a mask, and the theme's colour shows through it.
+     classic      vintage leafy twigs   logos/frame-vintage.svg   freesvg.org/vintage-fancy-twigs-frame-ii
+     royal        engraved knotwork     logos/frame-knot.png      freesvg.org/ornate-decorative-frame-vector-illustration
+     emerald      star-and-diamond chain logos/frame-stars.png    freesvg.org/frame-with-ornate-decoration
+     rose         leafy floral corner   logos/corner-floral.png   freesvg.org/decorative-corner-ornament-line-art-2
+     rose-ribbon  swirl corner          logos/corner-swirl.png    freesvg.org/corner-ornament-by-rebeccaread
+   Whole frames are 9-sliced (corners keep their shape, edges stretch or repeat); the rose corners are mirrored into all four corners. */
 .ornate { position: absolute; inset: calc(1.2 * var(--u)); pointer-events: none; opacity: .9;
   background: var(--orn, linear-gradient(135deg, #8a6418, #d4a23c 30%, #f3d27a 48%, #c08f30 65%, #8a6418));
-  -webkit-mask-box-image: url(logos/frame-vintage.svg) 330 / calc(22 * var(--u)) stretch;
-  mask-border: url(logos/frame-vintage.svg) 330 / calc(22 * var(--u)) stretch; }
+  -webkit-mask-box-image: var(--frame); mask-border: var(--frame);
+  --frame: url(logos/frame-vintage.svg) 330 / calc(22 * var(--u)) stretch; }
 .corner { display: none !important; }
-[data-theme=emerald] .ornate { --orn: linear-gradient(135deg, #0a4f2c, #12804a 40%, #3fa06c 50%, #0d6b3c 65%, #0a4f2c); }
-[data-theme=royal] .ornate { inset: calc(11.8 * var(--u)) calc(1.6 * var(--u)); --orn: linear-gradient(135deg, #17204a, #3a4a80 40%, #8f9cc0 50%, #2c3a6b 65%, #17204a); }
-[data-theme^=rose] .ornate { --orn: linear-gradient(135deg, #8e4a55, #b76e79 35%, #e8b4b8 50%, #b76e79 65%, #8e4a55); }
+[data-theme=royal] .ornate { inset: calc(11.8 * var(--u)) calc(1.2 * var(--u));
+  --orn: linear-gradient(135deg, #17204a, #3a4a80 40%, #8f9cc0 50%, #2c3a6b 65%, #17204a);
+  --frame: url(logos/frame-knot.png) 345 / calc(21 * var(--u)) stretch; }
+[data-theme=emerald] .ornate { inset: calc(1.6 * var(--u));
+  --orn: linear-gradient(135deg, #0a4f2c, #12804a 35%, #c9962e 50%, #12804a 65%, #0a4f2c);
+  --frame: url(logos/frame-stars.png) 210 / calc(7.5 * var(--u)) round; }
+/* rose themes: one corner drawing, mirrored into the four corners, joined by a fine line */
+[data-theme^=rose] .ornate { background: none; -webkit-mask-box-image: none; mask-border: none; opacity: 1; }
+[data-theme^=rose] .ornate::before { content: ""; position: absolute; inset: calc(3.4 * var(--u)); border: 1.5px solid rgb(183 110 121 / .6); }
+.oc { display: none; }
+[data-theme^=rose] .oc { display: block; position: absolute; width: calc(24 * var(--u)); height: calc(24 * var(--u)); opacity: .92;
+  background: linear-gradient(135deg, #8e4a55, #b76e79 35%, #e8b4b8 50%, #b76e79 65%, #8e4a55);
+  /* the whole image as one top-left "corner" of a mask-border: unlike mask-image, this also works when the page is opened as a local file */
+  -webkit-mask-box-image: var(--corner) 800 0 0 798 / 100% 0 0 100%; mask-border: var(--corner) 800 0 0 798 / 100% 0 0 100%;
+  --corner: url(logos/corner-floral.png); }
+[data-theme=rose-ribbon] .oc { --corner: url(logos/corner-swirl.png); }
+.oc.tl { left: 0; top: 0; } .oc.tr { right: 0; top: 0; transform: scaleX(-1); }
+.oc.bl { left: 0; bottom: 0; transform: scaleY(-1); } .oc.br { right: 0; bottom: 0; transform: scale(-1); }
 
 @media (prefers-reduced-motion: reduce) { .spot, .logo::before, .guest::after, .corner, .frame::before, .frame::after { animation: none; } }
 </style>
@@ -214,7 +233,7 @@ body { font-family: var(--sans); color: var(--navy); user-select: none; -webkit-
 <main class="stage">
   <div class="spot" aria-hidden="true"></div>
   <div class="frame" aria-hidden="true"></div>
-  <div class="ornate" aria-hidden="true"></div>
+  <div class="ornate" aria-hidden="true"><i class="oc tl"></i><i class="oc tr"></i><i class="oc bl"></i><i class="oc br"></i></div>
   <i class="corner tl" aria-hidden="true"></i><i class="corner tr" aria-hidden="true"></i><i class="corner bl" aria-hidden="true"></i><i class="corner br" aria-hidden="true"></i>
   <div class="content">
     <div class="head">
