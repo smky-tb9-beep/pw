@@ -5,7 +5,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
-<title>Welcome — IACA Delegation</title>
+<title>Welcome — Mr. Drago Kos, Dean of IACA</title>
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
@@ -115,7 +115,7 @@ body { font-family: var(--sans); color: var(--navy); user-select: none; -webkit-
 [data-theme=emerald] .spot { background: radial-gradient(60% 38% at 50% 30%, rgb(255 244 205 / .75), transparent 70%); }
 [data-theme=emerald] .frame { border: 3px double #0d6b3c; outline-color: rgb(201 150 46 / .6); border-radius: 0; }
 [data-theme=emerald] .corner { border-color: #0d6b3c; border-radius: 0; }
-[data-theme=emerald] .welcome { font-family: var(--playfair); font-weight: 500; font-size: calc(6.8 * var(--u)); color: #0b4f2e; }
+[data-theme=emerald] .welcome { font-family: var(--playfair); font-weight: 500; font-size: calc(8.2 * var(--u)); color: #0b4f2e; }
 [data-theme=emerald] .label { color: var(--gold-lo); }
 [data-theme=emerald] .guest { font-family: var(--playfair); font-weight: 800; font-size: calc(17 * var(--u)); letter-spacing: .06em; color: #0d6b3c; }
 [data-theme=emerald] .tagline { color: #0b4f2e; }
@@ -141,7 +141,7 @@ body { font-family: var(--sans); color: var(--navy); user-select: none; -webkit-
 [data-theme=royal] .tagline { color: #fff; font-family: var(--mont); font-weight: 500; font-style: normal; font-size: calc(2.3 * var(--u)); letter-spacing: .18em; text-transform: uppercase; white-space: nowrap; }
 [data-theme=royal] .orn i { background: linear-gradient(90deg, transparent, #2c3a6b); }
 [data-theme=royal] .orn b { background: #2c3a6b; }
-[data-theme=royal] .welcome { font-family: var(--mont); font-weight: 300; font-size: calc(5.6 * var(--u)); color: #2c3a6b; letter-spacing: .04em; }
+[data-theme=royal] .welcome { font-family: var(--mont); font-weight: 300; font-size: calc(7 * var(--u)); color: #2c3a6b; letter-spacing: .04em; }
 [data-theme=royal] .label { color: var(--gold-lo); }
 [data-theme=royal] .guest { font-family: var(--mont); font-weight: 800; font-size: calc(15 * var(--u)); color: #17204a; letter-spacing: .12em; padding-bottom: calc(1.6 * var(--u)); }
 [data-theme=royal] .guest::before { content: ""; position: absolute; left: 50%; bottom: 0; width: 40%; height: calc(.7 * var(--u));
@@ -165,24 +165,37 @@ body { font-family: var(--sans); color: var(--navy); user-select: none; -webkit-
 [data-theme^=rose] .label { font-weight: 500; color: #b76e79; }
 [data-theme^=rose] .guest { font-family: var(--garamond); font-weight: 700; font-size: calc(20 * var(--u)); letter-spacing: .04em; color: var(--velvet); }
 [data-theme^=rose] .tagline { color: var(--velvet); }
+/* the guest's lines: bigger, and the name sized per theme to fill the card's width (each font is a different width) */
+.welcome { font-size: calc(8.6 * var(--u)); }
+.label { font-size: calc(3.2 * var(--u)); margin-top: calc(2 * var(--u)) !important; }
+.guest.name { font-size: calc(var(--nm) * var(--u)); margin-top: calc(1.6 * var(--u)) !important; --nm: 8.2; white-space: nowrap; }
+[data-theme=emerald] .guest.name { --nm: 10; } [data-theme=royal] .guest.name { --nm: 9; } [data-theme^=rose] .guest.name { --nm: 12.5; }
+.name .mr { font-size: .55em; letter-spacing: .04em; vertical-align: .32em; opacity: .85; }
+.org { font-size: calc(3.6 * var(--u)); font-weight: 600; letter-spacing: .2em; text-transform: uppercase; margin-top: calc(1.6 * var(--u)) !important; }
 
-/* ---- ROSE RIBBON: rose (all rules above match via ^=rose) plus diagonal burgundy and gold ribbons, top-left and bottom-right ---- */
-[data-theme=rose-ribbon] .stage::before, [data-theme=rose-ribbon] .stage::after { content: ""; position: absolute; width: calc(75 * var(--u)); height: calc(11.2 * var(--u));
+/* ---- ROSE RIBBON: rose (all rules above match via ^=rose) plus burgundy and gold ribbons wrapped round the card's top-left and bottom-right ---- */
+/* the frame becomes a card; the ribbons live inside it and are cut at its edge, so they look tucked round to the back */
+[data-theme=rose-ribbon] .frame { overflow: hidden; background: rgb(255 252 249 / .55);
+  box-shadow: 0 calc(1.5 * var(--u)) calc(4 * var(--u)) rgb(125 18 32 / .14), 0 calc(.3 * var(--u)) calc(.6 * var(--u)) rgb(125 18 32 / .1); }
+[data-theme=rose-ribbon] .frame::before, [data-theme=rose-ribbon] .frame::after { content: ""; position: absolute; width: calc(75 * var(--u)); height: calc(11.2 * var(--u));
   /* satin: each band shaded across its width (light catching the top, dark underside), gold stitching on the burgundy */
   background:
     repeating-linear-gradient(90deg, rgb(243 210 122 / .75) 0 calc(1.2 * var(--u)), transparent 0 calc(2 * var(--u))) 0 calc(2.9 * var(--u)) / 100% calc(.25 * var(--u)),
     repeating-linear-gradient(90deg, rgb(243 210 122 / .75) 0 calc(1.2 * var(--u)), transparent 0 calc(2 * var(--u))) 0 calc(8.05 * var(--u)) / 100% calc(.25 * var(--u)),
-    linear-gradient(#4a0a14, #9e2236 20%, #d0485e 30%, #a32539 38%, #7d1220 60%, #5c0d18 85%, #3a0710) 0 calc(2.2 * var(--u)) / 100% calc(6.8 * var(--u)),
+    linear-gradient(#4a0a14, #9e2236 calc(var(--sheen) - 10%), #d0485e var(--sheen), #a32539 calc(var(--sheen) + 8%), #7d1220 60%, #5c0d18 85%, #3a0710) 0 calc(2.2 * var(--u)) / 100% calc(6.8 * var(--u)),
     linear-gradient(#fff1c4, #e8bd5a 35%, #b5852a 70%, #6e4f12) 0 0 / 100% calc(1.2 * var(--u)),
     linear-gradient(#fff1c4, #e8bd5a 35%, #b5852a 70%, #6e4f12) 0 calc(10 * var(--u)) / 100% calc(1.2 * var(--u));
   background-repeat: no-repeat;
-  filter: drop-shadow(0 calc(.3 * var(--u)) calc(.3 * var(--u)) rgb(60 5 15 / .45)) drop-shadow(0 calc(1.4 * var(--u)) calc(1.6 * var(--u)) rgb(125 18 32 / .3)); }
-[data-theme=rose-ribbon] .stage::before { left: calc(7 * var(--u)); top: calc(7 * var(--u)); transform: translate(-50%, -50%) rotate(-45deg); }
-[data-theme=rose-ribbon] .stage::after { right: calc(7 * var(--u)); bottom: calc(7 * var(--u)); transform: translate(50%, 50%) rotate(-45deg); }
+  filter: drop-shadow(0 calc(.3 * var(--u)) calc(.3 * var(--u)) rgb(60 5 15 / .45)) drop-shadow(0 calc(1.4 * var(--u)) calc(1.6 * var(--u)) rgb(125 18 32 / .3));
+  animation: sheen 5s ease-in-out infinite alternate; }
+/* the satin's highlight drifts slowly across the ribbon, as if it moves in the light */
+@property --sheen { syntax: "<percentage>"; inherits: false; initial-value: 30%; }
+@keyframes sheen { from { --sheen: 18%; } to { --sheen: 46%; } }
+[data-theme=rose-ribbon] .frame::before { left: calc(15.5 * var(--u)); top: calc(15.5 * var(--u)); transform: translate(-50%, -50%) rotate(-45deg); }
+[data-theme=rose-ribbon] .frame::after { right: calc(10 * var(--u)); bottom: calc(10 * var(--u)); transform: translate(50%, 50%) rotate(-45deg); animation-delay: -2.5s; }
 [data-theme=rose-ribbon] .corner.br { display: none; } /* the ribbon takes that corner */
-[data-theme=rose-ribbon] .content { z-index: 1; }
 
-@media (prefers-reduced-motion: reduce) { .spot, .logo::before, .guest::after, .corner { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .spot, .logo::before, .guest::after, .corner, .frame::before, .frame::after { animation: none; } }
 </style>
 </head>
 <body>
@@ -196,10 +209,10 @@ body { font-family: var(--sans); color: var(--navy); user-select: none; -webkit-
     </div>
     <div class="logo"><img src="logos/paca-hd.png" alt="Pakistan Anti-Corruption Academy"></div>
     <div class="orn rv" style="--d:.5s" aria-hidden="true"><i></i><b></b><i></i></div>
-    <p class="welcome rv" style="--d:.7s">A Warm Welcome to the</p>
-    <p class="label rv" style="--d:.9s">Distinguished Delegation of</p>
-    <h1 class="guest rv" style="--d:1.1s">IACA</h1>
-    <p class="org rv" style="--d:1.3s">International Anti-Corruption Academy</p>
+    <p class="welcome rv" style="--d:.7s">A Warm Welcome to</p>
+    <p class="label rv" style="--d:.9s">Our Distinguished Guest</p>
+    <h1 class="guest name rv" style="--d:1.1s"><span class="mr">Mr.</span> Drago Kos</h1>
+    <p class="org rv" style="--d:1.3s">Dean of IACA, Vienna</p>
     <div class="foot">
       <div class="orn small rv" style="--d:1.4s" aria-hidden="true"><i></i><b></b><i></i></div>
       <p class="tagline rv" style="--d:1.5s">Integrity · Transparency · Accountability</p>
